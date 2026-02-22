@@ -1,0 +1,145 @@
+﻿@model SmartEventSystem.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+
+        <div class="card-body">
+
+            <!-- Event Title -->
+            <h2 class="fw-bold text-primary">
+                @Model.Name
+            </h2>
+
+            <p class="text-muted">
+                @Model.Category
+            </p>
+
+            <hr />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Date:</strong>
+                        @Model.Date.ToShortDateString()
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        @Model.Location
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        $@Model.Price
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Total Seats:</strong>
+                        @Model.TotalSeats
+                    </p>
+
+                    <p>
+                        <strong>Available Seats:</strong>
+                        @Model.AvailableSeats
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h4>Description</h4>
+
+            <p class="text-muted">
+                @Model.Description
+            </p>
+
+            <hr />
+
+            <!-- Buttons -->
+            <a asp-action="Edit"
+               asp-route-id="@Model.EventId"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+            <!-- ✅ BOOK NOW BUTTON -->
+            <a asp-controller="Bookings"
+               asp-action="Create"
+               asp-route-eventId="@Model.EventId"
+               class="btn btn-primary">
+                Book Now
+            </a>
+
+            <a asp-controller="Reviews"
+               asp-action="Create"
+               asp-route-eventId="@Model.EventId"
+               class="btn btn-success">
+                Add Review
+            </a>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <!-- Reviews Section -->
+    <h3 class="fw-bold">Reviews</h3>
+
+    @if (Model.Reviews != null && Model.Reviews.Any())
+    {
+        foreach (var review in Model.Reviews)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+
+                    <!-- Reviewer Name -->
+                    <h6 class="fw-bold text-primary">
+                        @review.User?.FullName
+                    </h6>
+
+                    <!-- Rating -->
+                    <h5>
+                        ⭐ Rating: @review.Rating / 5
+                    </h5>
+
+                    <!-- Comment -->
+                    <p>
+                        @review.Comment
+                    </p>
+
+                    <!-- Date -->
+                    <small class="text-muted">
+                        Posted on @review.ReviewDate.ToShortDateString()
+                    </small>
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No reviews yet.
+        </div>
+    }
+
+</div>

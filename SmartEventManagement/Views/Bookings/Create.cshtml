@@ -1,0 +1,57 @@
+﻿@model SmartEventSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Book Event";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+        <h2 class="fw-bold mb-3">🎟 Book Event</h2>
+
+        <form asp-action="Create" method="post">
+
+            <!-- Hidden EventId -->
+            <input type="hidden" asp-for="EventId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="SeatType" class="form-label"></label>
+                <select asp-for="SeatType" class="form-control">
+                    <option value="">-- Select Seat Type --</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Guest">Guest</option>
+                </select>
+                <span asp-validation-for="SeatType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    ✅ Confirm Booking
+                </button>
+
+                <a asp-controller="Events"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    ← Back to Events
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<SmartEventSystem.Models.Review>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>User Email</th>
+            <th>Event</th>
+            <th>Rating</th>
+            <th>Comment</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(item.User?.Email ?? "Unknown")</td>
+                <td>@(item.Event?.Name ?? "Unknown Event")</td>
+                <td>@item.Rating</td>
+                <td>@item.Comment</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

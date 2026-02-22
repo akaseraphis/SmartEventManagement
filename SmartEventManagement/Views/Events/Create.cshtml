@@ -1,0 +1,103 @@
+﻿@model SmartEventSystem.Models.Event
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-success text-white rounded-top-4">
+            <h3 class="mb-0">🎉 Create New Event</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+
+                    <!-- Event Name -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Name" class="form-label fw-bold"></label>
+                        <input asp-for="Name" class="form-control rounded-pill" placeholder="Enter event name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Category" class="form-label fw-bold"></label>
+                        <input asp-for="Category" class="form-control rounded-pill" placeholder="Music, Tech, Sports..." />
+                        <span asp-validation-for="Category" class="text-danger"></span>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Date" class="form-label fw-bold"></label>
+                        <input asp-for="Date" type="date" class="form-control rounded-pill" />
+                        <span asp-validation-for="Date" class="text-danger"></span>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Location" class="form-label fw-bold"></label>
+                        <input asp-for="Location" class="form-control rounded-pill" placeholder="Event location" />
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Price" class="form-label fw-bold"></label>
+                        <input asp-for="Price" class="form-control rounded-pill" placeholder="0.00" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <!-- Total Seats -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TotalSeats" class="form-label fw-bold"></label>
+                        <input asp-for="TotalSeats" class="form-control rounded-pill" />
+                        <span asp-validation-for="TotalSeats" class="text-danger"></span>
+                    </div>
+
+                    <!-- Available Seats -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="AvailableSeats" class="form-label fw-bold"></label>
+                        <input asp-for="AvailableSeats" class="form-control rounded-pill" />
+                        <span asp-validation-for="AvailableSeats" class="text-danger"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Description" class="form-label fw-bold"></label>
+                        <textarea asp-for="Description" class="form-control rounded-4" rows="3"
+                                  placeholder="Enter event description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-end mt-3">
+                    <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">
+                        Back
+                    </a>
+
+                    <input type="submit"
+                           value="Create Event"
+                           class="btn btn-success rounded-pill px-4" />
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

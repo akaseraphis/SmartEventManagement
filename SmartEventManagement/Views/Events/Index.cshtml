@@ -1,0 +1,102 @@
+﻿@using System.Security.Claims
+@model IEnumerable<SmartEventSystem.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="container mt-4">
+
+    <!-- Page Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Events</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            + Create Event
+        </a>
+    </div>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow h-100">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title fw-bold">
+                            @item.Name
+                        </h4>
+
+                        <p class="text-muted">
+                            @item.Category
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong> @item.Date.ToShortDateString()
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong> @item.Location
+                        </p>
+
+                        <p>
+                            <strong>Price:</strong> $@item.Price
+                        </p>
+
+                        <p>
+                            <strong>Seats:</strong>
+                            @item.AvailableSeats / @item.TotalSeats
+                        </p>
+
+                        <p class="text-muted">
+                            @item.Description
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white">
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.EventId"
+                           class="btn btn-sm btn-info">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.EventId"
+                           class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.EventId"
+                           class="btn btn-sm btn-danger">
+                            Delete
+                        </a>
+
+                        <a asp-controller="Reviews"
+                           asp-action="Create"
+                           asp-route-eventId="@item.EventId"
+                           class="btn btn-sm btn-success">
+                            Review
+                        </a>
+
+                        <a asp-controller="Bookings"
+                           asp-action="Create"
+                           asp-route-eventId="@item.EventId"
+                           class="btn btn-sm btn-dark">
+                            Book Event
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

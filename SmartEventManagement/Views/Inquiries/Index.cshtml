@@ -1,0 +1,30 @@
+﻿@model IEnumerable<SmartEventSystem.Models.Inquiry>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<h2>Send an Inquiry</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="Name" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="Email" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Message</label>
+        <textarea name="Message" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+</form>
+
+<hr />

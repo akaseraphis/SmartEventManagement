@@ -1,0 +1,33 @@
+﻿@model SmartEventSystem.Models.Review
+
+@{
+    ViewData["Title"] = "Add Review";
+}
+
+<h2>Add Review</h2>
+
+<form asp-action="Create" method="post">
+
+    <!-- Hidden EventId -->
+    <input type="hidden" asp-for="EventId" />
+
+    <div class="form-group">
+        <label asp-for="Rating"></label>
+        <input asp-for="Rating" class="form-control" min="1" max="5" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Comment"></label>
+        <textarea asp-for="Comment" class="form-control" rows="4"></textarea>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Submit Review</button>
+    <a asp-controller="Events"
+       asp-action="Details"
+       asp-route-id="@Model.EventId"
+       class="btn btn-secondary">
+        Back
+    </a>
+</form>

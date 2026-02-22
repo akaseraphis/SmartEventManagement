@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using SmartEventSystem.Models;
+
+namespace SmartEventManagement.Data
+{
+    public class SmartEventManagementContext : DbContext
+    {
+        public SmartEventManagementContext (DbContextOptions<SmartEventManagementContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<SmartEventSystem.Models.Booking> Booking { get; set; } = default!;
+        public DbSet<SmartEventSystem.Models.Event> Event { get; set; } = default!;
+        public DbSet<SmartEventSystem.Models.Inquiry> Inquiry { get; set; } = default!;
+        public DbSet<SmartEventSystem.Models.Review> Review { get; set; } = default!;
+        public DbSet<SmartEventSystem.Models.User> User { get; set; } = default!;
+    }
+}
